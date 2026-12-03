@@ -44,6 +44,8 @@
 
 默认不写 OmitDefaultRegions，即保留官方 DERP 作为兜底；想只走自建，安装时加 --omit-defaults。
 
+如果 tailnet 里已经有 region 900（比如当前这台腾讯云），新服务器请加 --region-id 901；一个 region 只能放一个节点。
+
 然后在任意一台 tailnet 设备上：
 
     tailscale netcheck
@@ -167,7 +169,7 @@ DERP 需要独立公网入站；1:1 NAT（如腾讯云 EIP）可以，端口级 
     go install tailscale.com/cmd/derper@v1.106.3
     cp "$(go env GOPATH)/bin/linux_amd64/derper" derper_linux_amd64
 
-发布：改 TAILSCALE_VERSION（可选）、打 tag v0.1.0 并 push，GitHub Actions 会构建 amd64/arm64、生成 SHA256SUMS 并创建 Release。
+发布：改 TAILSCALE_VERSION（可选）、打 tag（例如 v0.1.3）并 push，GitHub Actions 会构建 amd64/arm64、生成 SHA256SUMS 并创建 Release。
 
 ## License
 
