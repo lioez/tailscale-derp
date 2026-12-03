@@ -1,0 +1,22 @@
+{
+  "derpMap": {
+    "Regions": {
+      "900": {
+        "RegionID": 900,
+        "RegionCode": "myderp",
+        "RegionName": "My DERP",
+        "Nodes": [
+          {
+            "Name": "900a",
+            "RegionID": 900,
+            "HostName": "203.0.113.10",
+            "IPv4": "203.0.113.10",
+            "DERPPort": 34789,
+            "STUNPort": 34789,
+            "CertName": "sha256-raw:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    }
+  }
+}

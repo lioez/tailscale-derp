@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: ShellCheck
+        run: shellcheck install.sh
+
+      - name: Bash syntax
+        run: bash -n install.sh
+
+      - name: Help
+        run: ./install.sh --help
+
+      - name: Dry run
+        run: ./install.sh --dry-run --ip 203.0.113.10 --port 34789 | tee /tmp/plan
+
+      - name: Assert dry-run output
+        run: |
+          grep -q "port: 34789" /tmp/plan
+          grep -q "region: 900" /tmp/plan
+          grep -q "IPv4 in map: 203.0.113.10" /tmp/plan
+
+      - name: Validate example derpMap JSON
+        run: |
+          sudo apt-get install -y jq
+          jq -e '.derpMap.Regions["900"].Nodes[0].DERPPort == 34789' examples/derp-map.json
