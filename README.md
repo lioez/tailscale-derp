@@ -9,6 +9,8 @@
 - 提供 linux/amd64、linux/arm64 预编译二进制
 
 > 这是纯 IP 模式的最小实现；域名 + Let's Encrypt 模式暂未包含。
+>
+> 已在腾讯云 Debian 12 上用 34789 + 自签 CertName 实际部署验证，`tailscale netcheck` 命中该节点。
 
 ## 一条命令
 
