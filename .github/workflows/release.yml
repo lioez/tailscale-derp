@@ -32,7 +32,12 @@ jobs:
           version="$(cat TAILSCALE_VERSION)"
           export CGO_ENABLED=0 GOOS=linux GOARCH=${{ matrix.goarch }}
           go install "tailscale.com/cmd/derper@${version}"
-          cp "$(go env GOPATH)/bin/linux_${{ matrix.goarch }}/derper" "${{ matrix.asset }}"
+          gobin="$(go env GOBIN)"
+          [ -n "$gobin" ] || gobin="$(go env GOPATH)/bin"
+          src="$gobin/derper"
+          [ -f "$src" ] || src="$gobin/linux_${{ matrix.goarch }}/derper"
+          [ -f "$src" ] || { find "$gobin" -name derper -type f -print; exit 1; }
+          cp "$src" "${{ matrix.asset }}"
           chmod +x "${{ matrix.asset }}"
           file "${{ matrix.asset }}"
 
