@@ -116,8 +116,8 @@ validate_ipv4() {
 }
 
 wait_probe() {
-  local i code
-  for i in $(seq 1 30); do
+  local code
+  for _ in $(seq 1 30); do
     code="$(curl -k -s -o /dev/null -w '%{http_code}' --max-time 3 "https://127.0.0.1:$PORT/derp/probe" || true)"
     [ "$code" = "200" ] && return 0
     sleep 0.5
@@ -235,7 +235,7 @@ esac
 
 if [ "$DRY_RUN" -eq 0 ] && ! systemctl is-active --quiet derper 2>/dev/null; then
   if command -v ss >/dev/null 2>&1; then
-    if ss -lntup 2>/dev/null | grep -Eq "[:.]$PORT[[:space:]]"; then
+    if ss -lntup 2>/dev/null | grep -Eq "[:.]${PORT}[[:space:]]"; then
       die "port $PORT is already in use; choose another with --port"
     fi
   fi
