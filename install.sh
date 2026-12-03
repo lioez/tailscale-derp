@@ -268,9 +268,10 @@ else
     REL="$DOWNLOAD_BASE/download/$VERSION"
   fi
   log "downloading derper for linux/$ARCH from $REL"
-  curl -fsSL --retry 3 "$REL/derper_linux_$ARCH" -o "$TMP/derper" || die "download failed"
+  curl -fsSL --retry 3 "$REL/derper_linux_$ARCH" -o "$TMP/derper_linux_$ARCH" || die "download failed"
   curl -fsSL --retry 3 "$REL/SHA256SUMS" -o "$TMP/SHA256SUMS" || die "checksum download failed"
   ( cd "$TMP" && grep " derper_linux_$ARCH$" SHA256SUMS | sha256sum -c - >/dev/null ) || die "checksum mismatch"
+  mv -f "$TMP/derper_linux_$ARCH" "$TMP/derper"
 fi
 
 log "creating user and directories"

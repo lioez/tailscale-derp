@@ -139,6 +139,13 @@ derper 只接受 Tailscale 格式的 STUN 请求（必须带 SOFTWARE=tailnode �
 
 换 --port（默认 34789 就是为此），不要试图用反向代理——Tailscale 官方不支持 DERP 走反代/负载均衡，客户端来源 IP 和协议会出问题。
 
+### 服务器访问 GitHub 很慢或失败
+
+安装脚本默认从 GitHub Release 下载 derper。如果服务器连不上 GitHub：
+
+- 先在本机下载 derper 和 install.sh，scp 上去后用 --binary 安装；
+- 或用 --download-base 指向自建镜像，目录结构要和 Release 一致（<base>/latest/download/derper_linux_$ARCH 和 SHA256SUMS）。
+
 ### 服务器没有公网 IP / 在 NAT 后面
 
 DERP 需要独立公网入站；1:1 NAT（如腾讯云 EIP）可以，端口级 NAT/共享 IP 不行。
